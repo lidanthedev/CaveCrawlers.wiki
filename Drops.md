@@ -24,31 +24,15 @@ Every drop entry uses the same set of properties (`type`, `chance`, `value`, etc
 
 ---
 
-## Entity Drops
+## The Drop Object
 
-**Folder:** `plugins/CaveCrawlers/drops/`
+The `Drop` is the shared building block used by every feature in the drops system. Whether it's a mob kill, a mined block, a boss reward, or an altar spawn — they all use the same `Drop` object under the hood.
 
-Entity drops define loot tables for regular MythicMobs entities. When a player kills a mob, CaveCrawlers rolls each drop independently and rewards the player.
+> **Important:** The `==:` lines in YAML files are Bukkit serialization tags. **Do not remove them** — they tell CaveCrawlers how to load the data.
 
-Each top-level key is a **MythicMobs internal name**. Under it you define an `EntityDrops` entry.
+### Drop Properties
 
-> **Important:** The `==:` lines are Bukkit serialization tags. **Do not remove them** — they tell CaveCrawlers how to load the data.
-
----
-
-## EntityDrops Properties
-
-| Property     | Type          | Description                                                                 |
-|--------------|---------------|-----------------------------------------------------------------------------|
-| `entityName` | String        | Display name of the entity (supports `&` color codes). Used for UI/display. |
-| `xp`         | Integer       | Amount of vanilla XP given to the player when the mob is killed.            |
-| `drops`      | List of Drops | A list of individual drop entries (see below).                              |
-
----
-
-## Drop Properties
-
-Each entry in the `drops` list has the following fields:
+Each drop entry has the following fields:
 
 | Property         | Type    | Required | Description                                                                                               |
 |------------------|---------|----------|-----------------------------------------------------------------------------------------------------------|
@@ -59,11 +43,9 @@ Each entry in the `drops` list has the following fields:
 | `chanceModifier` | String  | ❌       | A player stat that modifies the drop chance. Set to `null` to disable. Common value: `MAGIC_FIND`.        |
 | `amountModifier` | String  | ❌       | A player stat that modifies the drop amount. Set to `null` to disable.                                    |
 
----
+### Drop Types
 
-## Drop Types
-
-### `ITEM` — Give an Item
+#### `ITEM` — Give an Item
 
 Gives the player a custom CaveCrawlers item.
 
@@ -95,7 +77,7 @@ Gives the player a custom CaveCrawlers item.
 
 ---
 
-### `MOB` — Spawn a MythicMobs Entity
+#### `MOB` — Spawn a MythicMobs Entity
 
 Spawns a MythicMobs mob at the kill location.
 
@@ -115,7 +97,7 @@ Spawns a MythicMobs mob at the kill location.
 
 ---
 
-### `COINS` — Give Coins (Vault Economy)
+#### `COINS` — Give Coins (Vault Economy)
 
 Gives the player coins through the Vault economy.
 
@@ -140,7 +122,7 @@ Gives the player coins through the Vault economy.
 
 ---
 
-### `COMMAND` — Run a Console Command
+#### `COMMAND` — Run a Console Command
 
 Executes a command from the console. Supports `%player%` as a placeholder for the player's name, and any PlaceholderAPI placeholders if installed.
 
@@ -160,18 +142,16 @@ Executes a command from the console. Supports `%player%` as a placeholder for th
   value: msg %player% You found a secret!
 ```
 
----
+### Chance & Stat Modifiers
 
-## Chance & Stat Modifiers
-
-### How Chance Works
+#### How Chance Works
 
 - `chance` is a percentage between `0.0` and `100.0`.
 - Each drop is rolled **independently** — a mob can drop multiple items in one kill.
 - A chance of `100.0` means the drop is **guaranteed**.
 - A chance of `0.01` means a 1-in-10,000 chance.
 
-### `chanceModifier` — Boosting Drop Chance with Player Stats
+#### `chanceModifier` — Boosting Drop Chance with Player Stats
 
 When `chanceModifier` is set (e.g. `MAGIC_FIND`), the effective drop chance is calculated as:
 
@@ -185,7 +165,7 @@ effectiveChance = chance × (1 + playerStatValue / 100)
 effectiveChance = 10.0 × (1 + 50 / 100) = 10.0 × 1.5 = 15.0%
 ```
 
-### `amountModifier` — Boosting Drop Amount with Player Stats
+#### `amountModifier` — Boosting Drop Amount with Player Stats
 
 When `amountModifier` is set, the drop amount is multiplied based on the player's stat:
 
@@ -200,7 +180,7 @@ remainder  = 250 % 100 = 50  →  50% chance to add +1 to multiplier
 finalAmount = 3 × 3 = 9   (or 3 × 4 = 12 if the 50% roll succeeds)
 ```
 
-### Available Stats
+#### Available Stats
 
 | Stat Name        | ID               | Description                       |
 |------------------|------------------|-----------------------------------|
@@ -223,13 +203,11 @@ finalAmount = 3 × 3 = 9   (or 3 × 4 = 12 if the 50% roll succeeds)
 
 > Any of these can be used as `chanceModifier` or `amountModifier`, but `MAGIC_FIND` is the most common choice for drop chance boosting.
 
----
-
-## Announcements
+### Announcements
 
 The `announce` field references a **message key** defined in `messages.yml`. When a drop occurs and `announce` is set, the message is sent to the player.
 
-### Built-in Message: `rare_drop_message`
+#### Built-in Message: `rare_drop_message`
 
 ```yaml
 rare_drop_message:
@@ -244,7 +222,7 @@ rare_drop_message:
     pitch: 1.0
 ```
 
-### Available Placeholders in Announce Messages
+#### Available Placeholders in Announce Messages
 
 Depending on the drop type, the following placeholders are available:
 
@@ -258,7 +236,7 @@ Depending on the drop type, the following placeholders are available:
 | `%rarity%`     | ITEM                 | Item rarity (COMMON, UNCOMMON, RARE, etc.)           |
 | `%dropRarity%` | ITEM                 | Drop rarity tier based on chance (see below)         |
 
-### Drop Rarity Tiers
+#### Drop Rarity Tiers
 
 The `%dropRarity%` placeholder is automatically determined by the drop's base chance:
 
@@ -268,6 +246,24 @@ The `%dropRarity%` placeholder is automatically determined by the drop's base ch
 | ≤ 1%             | **VERY RARE**  |
 | ≤ 0.2%           | **CRAZY RARE** |
 | ≤ 0.01%          | **INSANE**     |
+
+---
+
+## Entity Drops
+
+**Folder:** `plugins/CaveCrawlers/drops/`
+
+Entity drops define loot tables for regular MythicMobs entities. When a player kills a mob, CaveCrawlers rolls each drop independently and rewards the player.
+
+Each top-level key is a **MythicMobs internal name**. Under it you define an `EntityDrops` entry.
+
+### EntityDrops Properties
+
+| Property     | Type          | Description                                                                 |
+|--------------|---------------|-----------------------------------------------------------------------------|
+| `entityName` | String        | Display name of the entity (supports `&` color codes). Used for UI/display. |
+| `xp`         | Integer       | Amount of vanilla XP given to the player when the mob is killed.            |
+| `drops`      | List of Drops | A list of individual drop entries (see [Drop Properties](#drop-properties)). |
 
 ### Entity Drops Example
 
