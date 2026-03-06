@@ -30,22 +30,7 @@ Every drop entry uses the same set of properties (`type`, `chance`, `value`, etc
 
 Entity drops define loot tables for regular MythicMobs entities. When a player kills a mob, CaveCrawlers rolls each drop independently and rewards the player.
 
-Each top-level key is a **MythicMobs internal name**. Under it you define an `EntityDrops` entry:
-
-```yaml
-SKELETAL_KNIGHT:
-  entityName: '&aSkeletal Knight'   # Display name (supports color codes)
-  xp: 10                            # Vanilla XP given to the player on kill
-  drops:                             # List of drops
-    - ==: me.lidan.cavecrawlers.drops.Drop
-      type: ITEM
-      chance: 100.0
-      value: GOLD_INGOT 1-2
-      announce: null
-      chanceModifier: MAGIC_FIND
-      amountModifier: null
-  ==: me.lidan.cavecrawlers.drops.EntityDrops
-```
+Each top-level key is a **MythicMobs internal name**. Under it you define an `EntityDrops` entry.
 
 > **Important:** The `==:` lines are Bukkit serialization tags. **Do not remove them** — they tell CaveCrawlers how to load the data.
 
@@ -283,6 +268,82 @@ The `%dropRarity%` placeholder is automatically determined by the drop's base ch
 | ≤ 1%             | **VERY RARE**  |
 | ≤ 0.2%           | **CRAZY RARE** |
 | ≤ 0.01%          | **INSANE**     |
+
+### Entity Drops Example
+
+Here is a complete entity drop file for a floor with two mobs:
+
+```yaml
+# plugins/CaveCrawlers/drops/floor1.yml
+
+SKELETAL_KNIGHT:
+  entityName: '&aSkeletal Knight'
+  xp: 10
+  drops:
+    - ==: me.lidan.cavecrawlers.drops.Drop
+      type: ITEM
+      chance: 100.0
+      value: BONE_FRAGMENT 1-3
+      announce: null
+      chanceModifier: null
+      amountModifier: null
+    - ==: me.lidan.cavecrawlers.drops.Drop
+      type: ITEM
+      chance: 2.0
+      value: ENCHANTED_BONE 1
+      announce: rare_drop_message
+      chanceModifier: MAGIC_FIND
+      amountModifier: null
+    - ==: me.lidan.cavecrawlers.drops.Drop
+      type: COINS
+      chance: 100.0
+      value: '10-50'
+      announce: null
+      chanceModifier: null
+      amountModifier: null
+  ==: me.lidan.cavecrawlers.drops.EntityDrops
+
+CAVE_SPIDER_QUEEN:
+  entityName: '&cCave Spider Queen'
+  xp: 50
+  drops:
+    - ==: me.lidan.cavecrawlers.drops.Drop
+      type: ITEM
+      chance: 100.0
+      value: SPIDER_SILK 2-5
+      announce: null
+      chanceModifier: null
+      amountModifier: MAGIC_FIND
+    - ==: me.lidan.cavecrawlers.drops.Drop
+      type: ITEM
+      chance: 0.1
+      value: SPIDER_QUEEN_FANG 1
+      announce: rare_drop_message
+      chanceModifier: MAGIC_FIND
+      amountModifier: null
+    - ==: me.lidan.cavecrawlers.drops.Drop
+      type: MOB
+      chance: 5.0
+      value: cave_spider_minion
+      announce: null
+      chanceModifier: null
+      amountModifier: null
+    - ==: me.lidan.cavecrawlers.drops.Drop
+      type: COINS
+      chance: 100.0
+      value: '100-500'
+      announce: null
+      chanceModifier: MAGIC_FIND
+      amountModifier: null
+    - ==: me.lidan.cavecrawlers.drops.Drop
+      type: COMMAND
+      chance: 0.01
+      value: broadcast &6%player% &ehas received the &d&lSpider Queen's Blessing&e!
+      announce: null
+      chanceModifier: MAGIC_FIND
+      amountModifier: null
+  ==: me.lidan.cavecrawlers.drops.EntityDrops
+```
 
 ---
 
@@ -534,6 +595,20 @@ Altar drops are simplified — they only spawn **MOB** type drops at the altar's
 |--------------|--------------------------------------|
 | `%entity%`   | Name of the spawned entity           |
 
+### Altar + Boss Drops Flow
+
+Altars and Boss Drops are designed to work together:
+
+1. **Altar config** → defines the structure, item cost, and which mob(s) can spawn.
+2. **Boss drops config** → defines what loot the spawned boss drops, using points earned from altar contributions.
+3. Players who contributed more items earn more points, making them eligible for rarer drops.
+
+```
+Player places items → Altar fills → Mob spawns (AltarDrop) → Players fight boss
+→ Boss dies → Points calculated (items × pointsPerItem + bonusPoints for top damage)
+→ Boss drops rolled per player based on points → Loot distributed
+```
+
 ### Altar Example
 
 ```yaml
@@ -588,97 +663,6 @@ DRAGON_ALTAR:
   ==: me.lidan.cavecrawlers.altar.Altar
 ```
 
-### Altar + Boss Drops Flow
-
-Altars and Boss Drops are designed to work together:
-
-1. **Altar config** → defines the structure, item cost, and which mob(s) can spawn.
-2. **Boss drops config** → defines what loot the spawned boss drops, using points earned from altar contributions.
-3. Players who contributed more items earn more points, making them eligible for rarer drops.
-
-```
-Player places items → Altar fills → Mob spawns (AltarDrop) → Players fight boss
-→ Boss dies → Points calculated (items × pointsPerItem + bonusPoints for top damage)
-→ Boss drops rolled per player based on points → Loot distributed
-```
-
----
-
-## Full Entity Drops Example
-
-Here is a complete entity drop file for a floor with two mobs:
-
-```yaml
-# plugins/CaveCrawlers/drops/floor1.yml
-
-SKELETAL_KNIGHT:
-  entityName: '&aSkeletal Knight'
-  xp: 10
-  drops:
-    - ==: me.lidan.cavecrawlers.drops.Drop
-      type: ITEM
-      chance: 100.0
-      value: BONE_FRAGMENT 1-3
-      announce: null
-      chanceModifier: null
-      amountModifier: null
-    - ==: me.lidan.cavecrawlers.drops.Drop
-      type: ITEM
-      chance: 2.0
-      value: ENCHANTED_BONE 1
-      announce: rare_drop_message
-      chanceModifier: MAGIC_FIND
-      amountModifier: null
-    - ==: me.lidan.cavecrawlers.drops.Drop
-      type: COINS
-      chance: 100.0
-      value: '10-50'
-      announce: null
-      chanceModifier: null
-      amountModifier: null
-  ==: me.lidan.cavecrawlers.drops.EntityDrops
-
-CAVE_SPIDER_QUEEN:
-  entityName: '&cCave Spider Queen'
-  xp: 50
-  drops:
-    - ==: me.lidan.cavecrawlers.drops.Drop
-      type: ITEM
-      chance: 100.0
-      value: SPIDER_SILK 2-5
-      announce: null
-      chanceModifier: null
-      amountModifier: MAGIC_FIND
-    - ==: me.lidan.cavecrawlers.drops.Drop
-      type: ITEM
-      chance: 0.1
-      value: SPIDER_QUEEN_FANG 1
-      announce: rare_drop_message
-      chanceModifier: MAGIC_FIND
-      amountModifier: null
-    - ==: me.lidan.cavecrawlers.drops.Drop
-      type: MOB
-      chance: 5.0
-      value: cave_spider_minion
-      announce: null
-      chanceModifier: null
-      amountModifier: null
-    - ==: me.lidan.cavecrawlers.drops.Drop
-      type: COINS
-      chance: 100.0
-      value: '100-500'
-      announce: null
-      chanceModifier: MAGIC_FIND
-      amountModifier: null
-    - ==: me.lidan.cavecrawlers.drops.Drop
-      type: COMMAND
-      chance: 0.01
-      value: broadcast &6%player% &ehas received the &d&lSpider Queen's Blessing&e!
-      announce: null
-      chanceModifier: MAGIC_FIND
-      amountModifier: null
-  ==: me.lidan.cavecrawlers.drops.EntityDrops
-```
 
 ---
 
@@ -692,3 +676,4 @@ CAVE_SPIDER_QUEEN:
 - **PlaceholderAPI:** The `COMMAND` drop type supports PlaceholderAPI placeholders if the plugin is installed.
 - **Altar + Boss synergy:** Set up an altar to spawn a boss, and a matching boss drops config to distribute loot based on contribution.
 - **Tracks for bosses:** Use tracks to create "pick one" loot categories — e.g. one weapon OR one armor piece, not both.
+
