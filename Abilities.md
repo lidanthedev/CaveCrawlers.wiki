@@ -96,7 +96,7 @@ Abilities marked **(Scaling)** below deal damage that scales with a stat and als
 Every ability below also accepts the universal options, and click abilities accept the click options. Defaults are the values used when an option is not set.
 
 ### COMMAND
-**Description:** Runs a command when the item is clicked. Lets admins make items that do anything a command can.
+**Description:** Runs a command when the item is clicked. Lets admins make items that do anything a command can.  
 **Options:**
 - `command` (text): The command to run, with or without the leading `/`. `%player%` is replaced with the player's name, and PlaceholderAPI placeholders work when PlaceholderAPI is installed.
 - `console` (true/false): Run the command as the console instead of the player (default: `false`, runs as the player with the player's permissions).
@@ -111,7 +111,7 @@ If the command is empty or does not exist, no mana is spent and no cooldown star
 > ⚠️ With `console:true` the command runs with full console power. Only use placeholders players cannot change (like `%player%`). Placeholders such as nicknames are typed by players and end up inside a console command.
 
 ### MULTI_ABILITY
-**Description:** Puts several click abilities on one item. Each click runs the abilities whose `allowedActions` match that click, so one item can do one thing on right click and another on left click.
+**Description:** Puts several click abilities on one item. Each click runs the abilities whose `allowedActions` match that click, so one item can do one thing on right click and another on left click.  
 **Options:**
 - `abilities` (list of ability IDs): The click abilities to combine. Each entry can have its own settings. Inside an entry, use single quotes for text.
 
@@ -122,35 +122,35 @@ The item's own `allowedActions` are taken from its abilities.
 ```
 
 ### TRANSMISSION
-**Description:** Teleport ahead of you
+**Description:** Teleport ahead of you  
 **Options:**
 - `blocks` (number): Distance to teleport (default: 8)
 
 ### ETHER_TRANSMISSION
-**Description:** Teleport ahead of you or to targeted block while sneaking
+**Description:** Teleport ahead of you or to targeted block while sneaking  
 **Options:**
 - `blocks` (number): Distance to teleport (default: 12)
 - `maxDistance` (whole number): Max distance to the targeted block while sneaking (default: 60)
 - `particle` (Particle): Particle effect (default: PORTAL)
 
 ### PORTABLE_SHOP
-**Description:** Open a portable shop. Needs the `cavecrawlers.portableshop` permission.
+**Description:** Open a portable shop. Needs the `cavecrawlers.portableshop` permission.  
 **Options:**
 - `shopId` (text): Shop to open. When not set, the item's `shopId` NBT tag is used.
 
 ### SUPER_PORTABLE_SHOP / AUTO_PORTABLE_SHOP
-**Description:** Open a portable shop, allowing you to select items to buy automatically by right clicking. Requires Rank
+**Description:** Open a portable shop, allowing you to select items to buy automatically by right clicking. Requires Rank  
 **Options:**
 - `shopId` (text): Shop to open. When not set, the item's `shopId` NBT tag is used.
 - `slotId` (whole number): Shop slot to buy automatically. When not set, the item's `slotId` NBT tag is used.
 - `silent` (true/false): Buy without purchase messages (default: `true`)
 
 ### AUTO_FULL_SHOP
-**Description:** Open a portable shop. Automatically buys all items. Requires Rank
+**Description:** Open a portable shop. Automatically buys all items. Requires Rank  
 **Options:** Same as AUTO_PORTABLE_SHOP.
 
 ### POTION
-**Description:** Edit this!
+**Description:** Edit this!  
 **Options:**
 - `duration` (whole number): Effect duration in ticks (default: 1)
 - `amplifier` (whole number): Effect strength (default: 1)
@@ -159,11 +159,11 @@ The item's own `allowedActions` are taken from its abilities.
 - `target` (text): `self`, `players`, `mobs` or `all` (default: `players`)
 
 ### FREEZE
-**Description:** Freeze mobs near you
+**Description:** Freeze mobs near you  
 **Options:** Same as POTION (defaults: `duration:100`, `amplifier:5`, `potionEffectType:SLOWNESS`, `range:5`, `target:"mobs"`)
 
 ### BUFF
-**Description:** Increase a stat for a while
+**Description:** Increase a stat for a while  
 **Options:**
 - `statType` (Stat): Stat to increase (default: STRENGTH)
 - `amount` (whole number): How much to add (default: 10)
@@ -171,34 +171,34 @@ The item's own `allowedActions` are taken from its abilities.
 - `sound` (Sound): Sound played on use (default: ENTITY_WOLF_GROWL)
 
 ### MYTHIC_SKILL
-**Description:** Activate your mythic skill! Only available when MythicMobs is installed.
+**Description:** Activate your mythic skill! Only available when MythicMobs is installed.  
 **Options:**
 - `mythicSkill` (text): Name of the MythicMobs skill to cast (default: SummonSkeletons)
 
 ### BASIC_LASER
-**Description:** Shoot Laser
+**Description:** Shoot Laser  
 **Options:** (Scaling: INTELLIGENCE, base 100, scaling 0.1)
 - `particle` (Particle): Particle effect (default: END_ROD)
 - `range` (whole number): Laser range in blocks (default: 16)
 
 ### GOLDEN_LASER
-**Description:** Shoots golden laser
+**Description:** Shoots golden laser  
 **Options:** Universal and click options only.
 
 ### LIGHTNING
-**Description:** Strike Lightning on click
+**Description:** Strike Lightning on click  
 **Options:** (Scaling: INTELLIGENCE, base 100, scaling 10)
 - `radius` (whole number): Lightning strike radius (default: 5)
 
 ### HULK
-**Description:** Jump up and Smash down
+**Description:** Jump up and Smash down  
 **Options:** (Scaling: STRENGTH, base 1000, scaling 10)
 - `powerY` (number): Jump height (default: 2)
 - `radius` (number): Smash radius (default: 5)
 - `particle` (Particle): Smash particle (default: EXPLOSION)
 
 ### SAND_STORM
-**Description:** Summons a circle of blocks around you, expanding outward and dealing damage!
+**Description:** Summons a circle of blocks around you, expanding outward and dealing damage!  
 **Options:** (Scaling: STRENGTH, base 10000, scaling 2)
 - `material` (Material): Main block (default: SAND)
 - `fillerMaterial` (Material): Alternating block (default: RED_SAND)
@@ -208,17 +208,17 @@ The item's own `allowedActions` are taken from its abilities.
 - `blocks` (whole number): How far the storm expands (default: 8)
 
 ### MIDAS_STAFF / SHIELD_THROW
-**Description:** Cast a wave of blocks in the direction you are facing! Dealing damage.
+**Description:** Cast a wave of blocks in the direction you are facing! Dealing damage.  
 **Options:** (Scaling: DEFENSE, base 10000, scaling 2)
 - `material` (Material): Block material (default: GOLD_BLOCK)
 
 ### SPIRIT_SPECTRE
-**Description:** Shoots a guided spirit bat, following your aim and exploding for 2,000 damage.
+**Description:** Shoots a guided spirit bat, following your aim and exploding for 2,000 damage.  
 **Options:** (Scaling: INTELLIGENCE, base 100, scaling 10)
 - `radius` (whole number): Explosion radius (default: 5)
 
 ### FIRE_SPIRAL
-**Description:** Shoots a spiral of fire!
+**Description:** Shoots a spiral of fire!  
 **Options:** (Scaling: INTELLIGENCE, base 100, scaling 10)
 - `distance` (number): How far the spiral travels (default: 8)
 - `radius` (number): Spiral radius (default: 1)
@@ -227,25 +227,25 @@ The item's own `allowedActions` are taken from its abilities.
 - `period` (number): Seconds between steps (default: 0.05)
 
 ### REAPER_IMPACT
-**Description:** Teleport 10 blocks ahead of you, implode dealing 10,000 Damage to nearby enemies and granting an Absorption shield for 5 seconds.
+**Description:** Teleport 10 blocks ahead of you, implode dealing 10,000 Damage to nearby enemies and granting an Absorption shield for 5 seconds.  
 **Options:** (Scaling: INTELLIGENCE, base 1000, scaling 5)
 - `blocks` (number): Teleport distance (default: 10)
 
 ### ERROR_BOOM
-**Description:** Does BOOM
+**Description:** Does BOOM  
 **Options:** (Scaling: INTELLIGENCE, base 1000, scaling 5)
 
 ### ERROR_SCYTHE_ABILITY
-**Description:** Shoot error
+**Description:** Shoot error  
 **Options:** Universal and click options only.
 
 ### EARTH_SHOOTER
-**Description:** Takes the blocks around you shoots them towards your enemies!
+**Description:** Takes the blocks around you shoots them towards your enemies!  
 **Options:**
 - `radius` (whole number): Block collection radius (default: 5)
 
 ### ZOMBIE_SWORD_HEAL
-**Description:** Heals you for [amount]. Uses charges instead of a cooldown.
+**Description:** Heals you for [amount]. Uses charges instead of a cooldown.  
 **Options:**
 - `healAmount` (number): Flat heal amount (default: 120)
 - `healPercent` (number): Percentage of max health to heal (default: 5)
@@ -255,11 +255,11 @@ The item's own `allowedActions` are taken from its abilities.
 The description is always rebuilt from `healAmount` and `healPercent`, so a custom `description` is replaced.
 
 ### TARGET_MOB
-**Description:** makes mobs battle
+**Description:** makes mobs battle  
 **Options:** Universal and click options only.
 
 ### ARROW_SPIRAL
-**Description:** Shoots an arrow with a Spiral around it
+**Description:** Shoots an arrow with a Spiral around it  
 **Options:**
 - `amountOfLines` (number): Number of spiral lines (default: 8)
 - `maxDistance` (number): Max spiral distance (default: 100)
@@ -271,15 +271,15 @@ The description is always rebuilt from `healAmount` and `healPercent`, so a cust
 - `sideParticles` (list of Particles): Side particle effects (default: `[SOUL_FIRE_FLAME,FLAME]`)
 
 ### SHORT_BOW
-**Description:** Instantly Shoots
+**Description:** Instantly Shoots  
 **Options:** Universal and click options only (default `allowedActions`: all clicks).
 
 ### MULTI_SHORT_BOW
-**Description:** Instantly Shoots, firing several arrows at once
+**Description:** Instantly Shoots, firing several arrows at once  
 **Options:** Click options, plus the multi-shot options below (default: `amount:3`).
 
 ### HURRICANE_SHOT / FURY_SHOT / DOUBLE_SHOT
-**Description:** Shoots multiple arrows when you fire a bow (not a click ability).
+**Description:** Shoots multiple arrows when you fire a bow (not a click ability).  
 **Options:**
 - `amount` (whole number): Number of arrows (defaults: HURRICANE_SHOT 5, FURY_SHOT 3, DOUBLE_SHOT 2)
 - `maxPowerTime` (whole number): Draw time in milliseconds for full power (default: 1000)
