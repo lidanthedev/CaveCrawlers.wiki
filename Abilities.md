@@ -110,17 +110,6 @@ If the command is empty or does not exist, no mana is spent and no cooldown star
 
 > ⚠️ With `console:true` the command runs with full console power. Only use placeholders players cannot change (like `%player%`). Placeholders such as nicknames are typed by players and end up inside a console command.
 
-### MULTI_ABILITY
-**Description:** Puts several click abilities on one item. Each click runs the abilities whose `allowedActions` match that click, so one item can do one thing on right click and another on left click.  
-**Options:**
-- `abilities` (list of ability IDs): The click abilities to combine. Each entry can have its own settings. Inside an entry, use single quotes for text.
-
-The item's own `allowedActions` are taken from its abilities.
-
-```
-/cc item edit ability MULTI_ABILITY{abilities:["BASIC_LASER", "TRANSMISSION{name:'Dash', allowedActions:[LEFT_CLICK_AIR,LEFT_CLICK_BLOCK]}"]}
-```
-
 ### TRANSMISSION
 **Description:** Teleport ahead of you  
 **Options:**
@@ -285,6 +274,17 @@ The description is always rebuilt from `healAmount` and `healPercent`, so a cust
 - `maxPowerTime` (whole number): Draw time in milliseconds for full power (default: 1000)
 - `maxPower` (number): Max power multiplier (default: 3)
 - `yawDiff` (whole number): Angle between arrows (defaults: HURRICANE_SHOT 5, FURY_SHOT/DOUBLE_SHOT 4)
+
+### MULTI_ABILITY
+**Description:** Puts several click abilities on one item. Each click runs the abilities whose `allowedActions` match that click, so one item can do one thing on right click and another on left click.  
+**Options:**
+- `abilities` (list of ability IDs): The click abilities to combine. Each entry can have its own settings. Inside an entry, use single quotes for text.
+
+The item's own `allowedActions` are taken from its abilities.
+
+```
+/cc item edit ability MULTI_ABILITY{abilities:["BASIC_LASER", "TRANSMISSION{name:'Dash', allowedActions:[LEFT_CLICK_AIR,LEFT_CLICK_BLOCK]}"]}
+```
 
 ---
 
