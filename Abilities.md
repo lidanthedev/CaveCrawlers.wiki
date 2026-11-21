@@ -224,6 +224,11 @@ If the command is empty or does not exist, no mana is spent and no cooldown star
 **Description:** Does BOOM  
 **Options:** (Scaling: INTELLIGENCE, base 1000, scaling 5)
 
+### FINAL_BOOM
+**Description:** Does BOOM. Deals fixed damage to every mob within 3 blocks of you, ignoring your stats.  
+**Options:**
+- `damage` (whole number): Damage dealt to each mob (default: 10000)
+
 ### ERROR_SCYTHE_ABILITY
 **Description:** Shoot error  
 **Options:** Universal and click options only.
