@@ -111,11 +111,17 @@ If the command is empty or does not exist, no mana is spent and no cooldown star
 > ⚠️ With `console:true` the command runs with full console power. Only use placeholders players cannot change (like `%player%`). Placeholders such as nicknames are typed by players and end up inside a console command.
 
 ### TRANSMISSION
+
+[[images/abilities/transmission.gif|alt=TRANSMISSION in action]]
+
 **Description:** Teleport ahead of you  
 **Options:**
 - `blocks` (number): Distance to teleport (default: 8)
 
 ### ETHER_TRANSMISSION
+
+[[images/abilities/ether_transmission.gif|alt=ETHER_TRANSMISSION in action]]
+
 **Description:** Teleport ahead of you or to targeted block while sneaking  
 **Options:**
 - `blocks` (number): Distance to teleport (default: 12)
@@ -123,6 +129,9 @@ If the command is empty or does not exist, no mana is spent and no cooldown star
 - `particle` (Particle): Particle effect (default: PORTAL)
 
 ### PORTABLE_SHOP
+
+[[images/abilities/portable_shop.gif|alt=PORTABLE_SHOP in action]]
+
 **Description:** Open a portable shop. Needs the `cavecrawlers.portableshop` permission.  
 **Options:**
 - `shopId` (text): Shop to open. When not set, the item's `shopId` NBT tag is used.
@@ -139,6 +148,9 @@ If the command is empty or does not exist, no mana is spent and no cooldown star
 **Options:** Same as AUTO_PORTABLE_SHOP.
 
 ### POTION
+
+[[images/abilities/potion.gif|alt=POTION in action]]
+
 **Description:** Edit this!  
 **Options:**
 - `duration` (whole number): Effect duration in ticks (default: 1)
@@ -148,10 +160,16 @@ If the command is empty or does not exist, no mana is spent and no cooldown star
 - `target` (text): `self`, `players`, `mobs` or `all` (default: `players`)
 
 ### FREEZE
+
+[[images/abilities/freeze.gif|alt=FREEZE in action]]
+
 **Description:** Freeze mobs near you  
 **Options:** Same as POTION (defaults: `duration:100`, `amplifier:5`, `potionEffectType:SLOWNESS`, `range:5`, `target:"mobs"`)
 
 ### BUFF
+
+[[images/abilities/buff.gif|alt=BUFF in action]]
+
 **Description:** Increase a stat for a while  
 **Options:**
 - `statType` (Stat): Stat to increase (default: STRENGTH)
@@ -160,11 +178,17 @@ If the command is empty or does not exist, no mana is spent and no cooldown star
 - `sound` (Sound): Sound played on use (default: ENTITY_WOLF_GROWL)
 
 ### MYTHIC_SKILL
+
+[[images/abilities/mythic_skill.gif|alt=MYTHIC_SKILL in action]]
+
 **Description:** Activate your mythic skill! Only available when MythicMobs is installed.  
 **Options:**
 - `mythicSkill` (text): Name of the MythicMobs skill to cast (default: SummonSkeletons)
 
 ### BASIC_LASER
+
+[[images/abilities/basic_laser.gif|alt=BASIC_LASER in action]]
+
 **Description:** Shoot Laser  
 **Options:** (Scaling: INTELLIGENCE, base 100, scaling 0.1)
 - `particle` (Particle): Particle effect (default: END_ROD)
@@ -175,11 +199,17 @@ If the command is empty or does not exist, no mana is spent and no cooldown star
 **Options:** Universal and click options only.
 
 ### LIGHTNING
+
+[[images/abilities/lightning.gif|alt=LIGHTNING in action]]
+
 **Description:** Strike Lightning on click  
 **Options:** (Scaling: INTELLIGENCE, base 100, scaling 10)
 - `radius` (whole number): Lightning strike radius (default: 5)
 
 ### HULK
+
+[[images/abilities/hulk.gif|alt=HULK in action]]
+
 **Description:** Jump up and Smash down  
 **Options:** (Scaling: STRENGTH, base 1000, scaling 10)
 - `powerY` (number): Jump height (default: 2)
@@ -187,6 +217,9 @@ If the command is empty or does not exist, no mana is spent and no cooldown star
 - `particle` (Particle): Smash particle (default: EXPLOSION)
 
 ### SAND_STORM
+
+[[images/abilities/sand_storm.gif|alt=SAND_STORM in action]]
+
 **Description:** Summons a circle of blocks around you, expanding outward and dealing damage!  
 **Options:** (Scaling: STRENGTH, base 10000, scaling 2)
 - `material` (Material): Main block (default: SAND)
@@ -197,16 +230,25 @@ If the command is empty or does not exist, no mana is spent and no cooldown star
 - `blocks` (whole number): How far the storm expands (default: 8)
 
 ### MIDAS_STAFF / SHIELD_THROW
+
+[[images/abilities/midas_staff.gif|alt=MIDAS_STAFF in action]]
+
 **Description:** Cast a wave of blocks in the direction you are facing! Dealing damage.  
 **Options:** (Scaling: DEFENSE, base 10000, scaling 2)
 - `material` (Material): Block material (default: GOLD_BLOCK)
 
 ### SPIRIT_SPECTRE
+
+[[images/abilities/spirit_spectre.gif|alt=SPIRIT_SPECTRE in action]]
+
 **Description:** Shoots a guided spirit bat, following your aim and exploding for 2,000 damage.  
 **Options:** (Scaling: INTELLIGENCE, base 100, scaling 10)
 - `radius` (whole number): Explosion radius (default: 5)
 
 ### FIRE_SPIRAL
+
+[[images/abilities/fire_spiral.gif|alt=FIRE_SPIRAL in action]]
+
 **Description:** Shoots a spiral of fire!  
 **Options:** (Scaling: INTELLIGENCE, base 100, scaling 10)
 - `distance` (number): How far the spiral travels (default: 8)
@@ -216,11 +258,17 @@ If the command is empty or does not exist, no mana is spent and no cooldown star
 - `period` (number): Seconds between steps (default: 0.05)
 
 ### REAPER_IMPACT
+
+[[images/abilities/reaper_impact.gif|alt=REAPER_IMPACT in action]]
+
 **Description:** Teleport 10 blocks ahead of you, implode dealing 10,000 Damage to nearby enemies and granting an Absorption shield for 5 seconds.  
 **Options:** (Scaling: INTELLIGENCE, base 1000, scaling 5)
 - `blocks` (number): Teleport distance (default: 10)
 
 ### ERROR_BOOM
+
+[[images/abilities/error_boom.gif|alt=ERROR_BOOM in action]]
+
 **Description:** Does BOOM  
 **Options:** (Scaling: INTELLIGENCE, base 1000, scaling 5)
 
@@ -230,6 +278,9 @@ If the command is empty or does not exist, no mana is spent and no cooldown star
 - `damage` (whole number): Damage dealt to each mob (default: 10000)
 
 ### ERROR_SCYTHE_ABILITY
+
+[[images/abilities/error_scythe_ability.gif|alt=ERROR_SCYTHE_ABILITY in action]]
+
 **Description:** Shoot error  
 **Options:** Universal and click options only.
 
@@ -239,6 +290,9 @@ If the command is empty or does not exist, no mana is spent and no cooldown star
 - `radius` (whole number): Block collection radius (default: 5)
 
 ### ZOMBIE_SWORD_HEAL
+
+[[images/abilities/zombie_sword_heal.gif|alt=ZOMBIE_SWORD_HEAL in action]]
+
 **Description:** Heals you for [amount]. Uses charges instead of a cooldown.  
 **Options:**
 - `healAmount` (number): Flat heal amount (default: 120)
@@ -249,10 +303,16 @@ If the command is empty or does not exist, no mana is spent and no cooldown star
 The description is always rebuilt from `healAmount` and `healPercent`, so a custom `description` is replaced.
 
 ### TARGET_MOB
+
+[[images/abilities/target_mob.gif|alt=TARGET_MOB in action]]
+
 **Description:** makes mobs battle  
 **Options:** Universal and click options only.
 
 ### ARROW_SPIRAL
+
+[[images/abilities/arrow_spiral.gif|alt=ARROW_SPIRAL in action]]
+
 **Description:** Shoots an arrow with a Spiral around it  
 **Options:**
 - `amountOfLines` (number): Number of spiral lines (default: 8)
@@ -265,14 +325,23 @@ The description is always rebuilt from `healAmount` and `healPercent`, so a cust
 - `sideParticles` (list of Particles): Side particle effects (default: `[SOUL_FIRE_FLAME,FLAME]`)
 
 ### SHORT_BOW
+
+[[images/abilities/short_bow.gif|alt=SHORT_BOW in action]]
+
 **Description:** Instantly Shoots  
 **Options:** Universal and click options only (default `allowedActions`: all clicks).
 
 ### MULTI_SHORT_BOW
+
+[[images/abilities/multi_short_bow.gif|alt=MULTI_SHORT_BOW in action]]
+
 **Description:** Instantly Shoots, firing several arrows at once  
 **Options:** Click options, plus the multi-shot options below (default: `amount:3`).
 
 ### HURRICANE_SHOT / FURY_SHOT / DOUBLE_SHOT
+
+[[images/abilities/hurricane_shot.gif|alt=HURRICANE_SHOT in action]]
+
 **Description:** Shoots multiple arrows when you fire a bow (not a click ability).  
 **Options:**
 - `amount` (whole number): Number of arrows (defaults: HURRICANE_SHOT 5, FURY_SHOT 3, DOUBLE_SHOT 2)
